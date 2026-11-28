@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Niama ES-SELYMY | Portfolio in the making</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e7;--paper:#fffdf8;--ink:#14214f;--soft:#4a557f;--cobalt:#2447d4;--pink:#f3a9c6;--lilac:#b8a7ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1431;--paper:#171f49;--ink:#f3eee3;--soft:#aab3da;--cobalt:#8aa0ff}}
+:root[data-theme="dark"]{--bg:#0e1431;--paper:#171f49;--ink:#f3eee3;--soft:#aab3da;--cobalt:#8aa0ff}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+#bg{position:fixed;inset:0;width:100%;height:100%;opacity:.3}
+main{position:relative;min-height:100%;display:grid;place-items:center;padding:1.5rem}
+.card{background:var(--paper);border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--pink);border-radius:3px 30px 3px 3px;padding:2.2rem 2rem;max-width:34rem;width:100%}
+h1{font:400 clamp(2.5rem,9vw,3.9rem)/1.02 "Young Serif",Georgia,serif;margin:0 0 .6rem;letter-spacing:-.01em}
+p{margin:.6rem 0}
+.role{color:var(--soft);font-size:1.25rem;margin-top:0}
+.status{font:400 1.35rem/1.3 "Young Serif",Georgia,serif;margin-top:1.4rem}
+.pieces{display:flex;gap:.3rem;margin:1.2rem 0 .3rem}
+.pieces svg{width:38px;height:38px;fill:none;stroke:var(--ink);stroke-width:1.5}
+.pieces svg{animation:load 3.2s ease-in-out infinite}
+.pieces svg:nth-child(2){animation-delay:.35s}.pieces svg:nth-child(3){animation-delay:.7s}.pieces svg:nth-child(4){animation-delay:1.05s}.pieces svg:nth-child(5){animation-delay:1.4s}
+@keyframes load{0%,10%{fill:transparent}35%,75%{fill:var(--pink)}100%{fill:transparent}}
+@media(prefers-reduced-motion:reduce){.pieces svg{animation:none}.pieces svg:nth-child(-n+3){fill:var(--pink)}}
+.cap{font-size:.92rem;color:var(--soft);margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.btn{display:inline-block;padding:.55rem 1.2rem;border-radius:999px;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.upd{font-size:.85rem;color:var(--soft);margin-top:1.6rem}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<main>
+  <div class="card">
+    <h1>Niama ES-SELYMY</h1>
+    <p class="role">AI and Systems Engineer</p>
+    <p class="status">Portfolio in the making</p>
+    <p>This page is a placeholder while the full site is being built. Come back soon.</p>
+    <div class="pieces" role="img" aria-label="Loading">
+      <svg viewBox="0 0 64 64"><path id="pp" d="M8 8H24a8 8 0 1 1 16 0H56V24a8 8 0 1 1 0 16V56H40a8 8 0 1 0-16 0H8V40a8 8 0 1 0 0-16Z"/></svg>
+      <svg viewBox="0 0 64 64"><use href="#pp"/></svg><svg viewBox="0 0 64 64"><use href="#pp"/></svg><svg viewBox="0 0 64 64"><use href="#pp"/></svg><svg viewBox="0 0 64 64"><use href="#pp"/></svg>
+    </div>
+    
+    <div class="btns">
+      <a class="btn" href="https://www.linkedin.com/in/niama-es-selymy/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn alt" href="https://github.com/Niama-ES" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="upd">Last updated November 2026.</p>
+  </div>
+</main>
+<script>
+(function(){
+var cv=document.getElementById('bg'),cx=cv.getContext('2d');
+var cols=['#2447d4','#f3a9c6','#efe6d2','#b8a7ea','#c8ccd6'];
+var W,H,P=[],start,raf,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function bgc(){return getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#f6f1e7'}
+function size(){var d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+function build(){
+  P=[];var s=Math.max(88,Math.min(W,H)/5),c=Math.ceil(W/s)+1,r=Math.ceil(H/s)+1,R=Math.max(W,H);
+  for(var i=0;i<c;i++)for(var j=0;j<r;j++){var a=Math.random()*6.283;
+    P.push({tx:i*s,ty:j*s,x0:W/2+Math.cos(a)*R,y0:H/2+Math.sin(a)*R,s:s,r:(Math.random()-.5)*7,
+      c:cols[(i*2+j*3+(Math.random()*2|0))%5],d:Math.random()*900,
+      t:[0,1,2,3].map(function(){return Math.random()<.5?1:-1})})}
+}
+function piece(x,y,s,rot,col,t){
+  var b=s*.74,r=s*.11,bg=bgc(),D=[[0,-1],[1,0],[0,1],[-1,0]];
+  cx.save();cx.translate(x+s/2,y+s/2);cx.rotate(rot);cx.fillStyle=col;cx.fillRect(-b/2,-b/2,b,b);
+  for(var i=0;i<4;i++){var d=D[i],px=d[0]*b/2,py=d[1]*b/2;cx.beginPath();
+    if(t[i]>0){cx.fillStyle=col;cx.arc(px+d[0]*r*.7,py+d[1]*r*.7,r,0,6.283)}
+    else{cx.fillStyle=bg;cx.arc(px,py,r*.9,0,6.283)}cx.fill()}
+  cx.restore();
+}
+function draw(now,fin){
+  cx.clearRect(0,0,W,H);var all=true;
+  P.forEach(function(p){var k=fin?1:Math.min(1,Math.max(0,(now-start-p.d)/1600));if(k<1)all=false;
+    var e=1-Math.pow(1-k,3);piece(p.x0+(p.tx-p.x0)*e,p.y0+(p.ty-p.y0)*e,p.s,p.r*(1-e),p.c,p.t)});
+  if(!all&&!fin)raf=requestAnimationFrame(function(n){draw(n,false)});
+}
+size();build();
+if(calm)draw(0,true);else{start=performance.now();raf=requestAnimationFrame(function(n){draw(n,false)})}
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){cancelAnimationFrame(raf);size();build();draw(0,true)},200)});
+})();
+</script>
+</body>
+</html>
